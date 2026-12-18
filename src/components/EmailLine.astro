@@ -1,0 +1,18 @@
+---
+interface Props {
+  before: string;
+  after: string;
+  email?: string | undefined;
+  mailto?: string | undefined;
+}
+const { before, after, email, mailto } = Astro.props;
+---
+<p class="email-line">
+  {before}{
+    email && mailto ? (
+      <a class="inline-link" href={mailto}>{email}</a>
+    ) : (
+      <span class="is-unavailable">(email not configured)</span>
+    )
+  }{after}
+</p>

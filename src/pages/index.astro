@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+import { loadSiteRuntime } from '../config/resolve';
+import About from '../components/About.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Pricing from '../components/Pricing.astro';
+import Proof from '../components/Proof.astro';
+import Services from '../components/Services.astro';
+import SiteHead from '../components/SiteHead.astro';
+import VideoSection from '../components/VideoSection.astro';
+
+const runtime = loadSiteRuntime();
+const { links, video } = runtime;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <SiteHead runtime={runtime} />
+  </head>
+  <body>
+    <Header bookingUrl={links.bookingUrl} />
+    <main id="main" tabindex="-1">
+      <Hero bookingUrl={links.bookingUrl} email={links.email} mailto={links.mailto} />
+      <Services />
+      <Pricing bookingUrl={links.bookingUrl} email={links.email} mailto={links.mailto} />
+      <Proof bookingUrl={links.bookingUrl} />
+      <About linkedinUrl={links.linkedinUrl} />
+      <VideoSection video={video} bookingUrl={links.bookingUrl} email={links.email} mailto={links.mailto} />
+    </main>
+    <Footer email={links.email} mailto={links.mailto} linkedinUrl={links.linkedinUrl} />
+  </body>
+</html>

@@ -1,0 +1,31 @@
+---
+import { COPY } from '../content/copy';
+import Cta from './Cta.astro';
+import MotionFrame from './MotionFrame.astro';
+import tagFrame from '../assets/60000-videos-final-frame.png';
+import tagVideo from '../assets/60000-videos-tagged.mp4?url';
+interface Props { bookingUrl?: string | undefined }
+const { bookingUrl } = Astro.props;
+---
+<section id="work" tabindex="-1" class="section" aria-labelledby="work-title">
+  <div class="container">
+    <h2 id="work-title">{COPY.work.h2}</h2>
+    <div class="grid proof-grid">
+      {COPY.work.cards.map((c) => (
+        <article class="card" data-case={c.id}>
+          <h3>{c.h3}</h3>
+          {c.paragraphs.map((p) => <p>{p}</p>)}
+          {'mediaAlt' in c && (
+            <div class="card-media">
+              <MotionFrame still={tagFrame} video={tagVideo} alt={c.mediaAlt} autoplay={false} sizes="(min-width: 1024px) 500px, (min-width: 768px) 45vw, calc(100vw - 80px)" />
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+    <ul class="badges" role="list">
+      {COPY.work.badges.map((b) => <li class="badge">{b}</li>)}
+    </ul>
+    <div class="actions"><Cta href={bookingUrl} label={COPY.book} /></div>
+  </div>
+</section>

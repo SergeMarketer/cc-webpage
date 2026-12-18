@@ -1,0 +1,125 @@
+---
+import { Picture } from 'astro:assets';
+import { COPY } from '../content/copy';
+import art from '../assets/style.png';
+import type { VideoAssets } from '../lib/video';
+import Cta from './Cta.astro';
+import EmailLine from './EmailLine.astro';
+interface Props {
+  video: VideoAssets;
+  bookingUrl?: string | undefined;
+  email?: string | undefined;
+  mailto?: string | undefined;
+}
+const { video, bookingUrl, email, mailto } = Astro.props;
+const ready = video.state === 'ready';
+const captions = video.state === 'ready' ? video.captions : undefined;
+const transcript = video.state === 'ready' ? video.transcript : undefined;
+---
+<section id="video" tabindex="-1" class="section" aria-labelledby="video-title">
+  <div class="container video-grid">
+    <div class="video-col">
+      <div
+        class="video-frame"
+        data-video-state={video.state}
+        data-src={ready ? video.src : undefined}
+        data-captions={captions}
+        data-label={COPY.video.playerName}
+        data-error={COPY.video.error}
+      >
+        <Picture
+          src={art}
+          alt=""
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 560px, calc(100vw - 32px)"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          width={1024}
+          height={576}
+          loading="lazy"
+          decoding="async"
+          class="poster"
+        />
+        {
+          ready ? (
+            <>
+              <button type="button" class="play js-only" data-play>{COPY.video.play}</button>
+              <video class="player" controls playsinline preload="none" hidden aria-label={COPY.video.playerName}></video>
+              <noscript>
+                <video class="player-static" controls playsinline preload="none" aria-label={COPY.video.playerName} src={video.src}>
+                  {captions && <track kind="captions" srclang="en" label="English" src={captions} />}
+                </video>
+              </noscript>
+              <p class="video-status" role="status" aria-live="polite" tabindex="-1" data-status></p>
+            </>
+          ) : (
+            <p class="video-status is-visible" role="status" aria-live="polite">{COPY.video.empty}</p>
+          )
+        }
+      </div>
+      {transcript && <p class="transcript"><a class="inline-link" href={transcript}>{COPY.video.transcript}</a></p>}
+    </div>
+    <div class="video-copy">
+      <h2 id="video-title">{COPY.video.h2}</h2>
+      <p>{COPY.video.body}</p>
+      <div class="actions"><Cta href={bookingUrl} label={COPY.book} /></div>
+      <EmailLine before={COPY.video.emailBefore} after={COPY.video.emailAfter} email={email} mailto={mailto} />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { nextPlayerState, type PlayerState } from '../lib/player-state';
+
+  const frame = document.querySelector<HTMLElement>('.video-frame[data-video-state="ready"]');
+  if (frame) {
+    const button = frame.querySelector<HTMLButtonElement>('[data-play]')!;
+    const video = frame.querySelector<HTMLVideoElement>('video.player')!;
+    const status = frame.querySelector<HTMLElement>('[data-status]')!;
+    let state: PlayerState = 'idle';
+    const send = (e: Parameters<typeof nextPlayerState>[1]) => {
+      state = nextPlayerState(state, e);
+      return state;
+    };
+    const fail = () => {
+      if (send('error') !== 'error') return;
+      video.pause();
+      video.hidden = true;
+      button.hidden = true;
+      frame.classList.add('has-error');
+      status.textContent = frame.dataset.error ?? '';
+      status.classList.add('is-visible');
+      status.focus();
+    };
+
+    video.addEventListener('playing', () => send('playing'));
+    video.addEventListener('pause', () => send('pause'));
+    video.addEventListener('ended', () => send('ended'));
+    video.addEventListener('error', fail);
+
+    button.addEventListener('click', async () => {
+      if (send('activate') !== 'loading') return;
+      const captions = frame.dataset.captions;
+      if (captions) {
+        const track = document.createElement('track');
+        track.kind = 'captions';
+        track.srclang = 'en';
+        track.label = 'English';
+        track.src = captions;
+        video.append(track);
+      }
+      video.src = frame.dataset.src ?? '';
+      video.hidden = false;
+      button.hidden = true;
+      frame.classList.add('is-playing');
+      video.focus();
+      try {
+        await video.play();
+      } catch (err) {
+        // An interrupted load (user paused or navigated mid-request) is not a failure.
+        if ((err as DOMException).name === 'AbortError') return;
+        fail();
+      }
+    });
+  }
+</script>

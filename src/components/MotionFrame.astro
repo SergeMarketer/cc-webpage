@@ -1,0 +1,120 @@
+---
+import { Picture } from 'astro:assets';
+import { COPY } from '../content/copy';
+
+interface Props {
+  still: ImageMetadata;
+  video: string;
+  alt: string;
+  /** true: plays by itself when motion is allowed (hero). false: still frame plus a Play button, nothing loads until pressed. */
+  autoplay: boolean;
+  sizes: string;
+  eager?: boolean;
+}
+const { still, video, alt, autoplay, sizes, eager = false } = Astro.props;
+---
+<!--
+  The still final frame is always in the HTML: it is the reduced-motion and no-JavaScript view.
+  The video plays once, muted, and holds on that same last frame. It never loops.
+-->
+<div
+  class="motion"
+  data-motion
+  data-autoplay={autoplay ? 'true' : 'false'}
+  data-video={video}
+  data-label-pause={COPY.motion.pause}
+  data-label-play={COPY.motion.play}
+  data-label-replay={COPY.motion.replay}
+>
+  <div class="motion-frame">
+    <Picture
+      src={still}
+      alt={alt}
+      widths={[480, 640, 960, 1280]}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      width={1600}
+      height={900}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+      class="motion-still"
+    />
+    <video class="motion-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+  </div>
+  <button type="button" class="motion-toggle" data-motion-toggle hidden></button>
+</div>
+
+<script>
+  import { motionAction, nextMotionState, type MotionEvent, type MotionState } from '../lib/hero-motion';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-motion]')) {
+    const video = root.querySelector<HTMLVideoElement>('video')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const labels = { pause: root.dataset.labelPause!, play: root.dataset.labelPlay!, replay: root.dataset.labelReplay! };
+    let state: MotionState = 'static';
+
+    const render = () => {
+      const action = motionAction(state);
+      toggle.hidden = action === null;
+      if (action) toggle.textContent = labels[action];
+      // The video covers the still only once it has a frame to show; it stays up on its last frame.
+      video.hidden = state === 'static' || state === 'loading' || state === 'blocked';
+    };
+    const send = (event: MotionEvent) => {
+      state = nextMotionState(state, event);
+      render();
+    };
+    const play = () =>
+      video.play().catch((err: DOMException) => {
+        if (err.name === 'AbortError') return; // interrupted by a pause or seek, not a failure
+        send('rejected');
+      });
+
+    video.addEventListener('playing', () => send('playing'));
+    video.addEventListener('pause', () => {
+      if (!video.ended) send('pause');
+    });
+    video.addEventListener('ended', () => send('ended'));
+    video.addEventListener('error', () => {
+      video.removeAttribute('src');
+      video.load();
+      send('error');
+    });
+
+    toggle.addEventListener('click', () => {
+      const action = motionAction(state);
+      if (action === 'pause') video.pause();
+      else if (action === 'replay') {
+        video.currentTime = 0;
+        void play();
+      } else if (action === 'play') {
+        if (!video.src) video.src = root.dataset.video!;
+        void play();
+      }
+    });
+
+    reduce.addEventListener('change', () => {
+      if (!reduce.matches) return;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      send('reduce');
+    });
+
+    if (root.dataset.autoplay === 'true') {
+      if (!reduce.matches) {
+        send('start');
+        video.preload = 'auto';
+        video.src = root.dataset.video!;
+        void play();
+      }
+    } else {
+      // Press-to-play: show the Play button over the still frame; nothing is requested until it is pressed.
+      send('start');
+      send('rejected');
+    }
+  }
+</script>

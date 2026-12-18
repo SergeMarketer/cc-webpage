@@ -1,0 +1,8 @@
+{
+  "__fixture": true,
+  "CONTACT_EMAIL": "fixture.person@fixture-mail.test",
+  "BOOKING_URL": "https://book.fixture-cal.test/consult?src=fixture&slot=a%20b#pick",
+  "LINKEDIN_URL": "https://www.linkedin.com/in/fixture-person",
+  "SITE_URL": "https://fixture-site.test",
+  "VIDEO_PATH": "/media/serge.mp4"
+}

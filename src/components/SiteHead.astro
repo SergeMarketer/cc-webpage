@@ -1,0 +1,34 @@
+---
+import { COPY } from '../content/copy';
+import { absoluteUrl } from '../lib/hrefs';
+import type { SiteRuntime } from '../config/resolve';
+import fontUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url';
+
+interface Props { runtime: SiteRuntime }
+const { runtime } = Astro.props;
+const { links, indexable } = runtime;
+const ogImage = links.siteUrl ? absoluteUrl(links.siteUrl, '/og.jpg') : undefined;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{COPY.meta.title}</title>
+<meta name="description" content={COPY.meta.description} />
+{links.canonical && <link rel="canonical" href={links.canonical} />}
+{!indexable && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content="website" />
+<meta property="og:title" content={COPY.meta.title} />
+<meta property="og:description" content={COPY.meta.description} />
+{links.canonical && <meta property="og:url" content={links.canonical} />}
+{
+  ogImage && (
+    <>
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={COPY.meta.ogImageAlt} />
+    </>
+  )
+}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+<noscript><style>.js-only{display:none !important}</style></noscript>

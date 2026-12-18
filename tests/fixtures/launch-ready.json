@@ -1,0 +1,8 @@
+{
+  "__fixture": true,
+  "CONTACT_EMAIL": "rehearsal@rehearsal-mail.test",
+  "BOOKING_URL": "https://cal.rehearsal.test/intro?ref=launch#times",
+  "LINKEDIN_URL": "https://www.linkedin.com/in/rehearsal-person/",
+  "SITE_URL": "https://www.rehearsal.test",
+  "VIDEO_PATH": "/media/serge.mp4"
+}

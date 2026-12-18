@@ -1,0 +1,18 @@
+---
+import { COPY } from '../content/copy';
+import Cta from './Cta.astro';
+import EmailLine from './EmailLine.astro';
+interface Props { bookingUrl?: string | undefined; email?: string | undefined; mailto?: string | undefined }
+const { bookingUrl, email, mailto } = Astro.props;
+---
+<section id="pricing" tabindex="-1" class="section" aria-labelledby="pricing-title">
+  <div class="container">
+    <h2 id="pricing-title">{COPY.pricing.h2}</h2>
+    <div class="grid pricing-grid">
+      <article class="card card-lead"><h3>{COPY.pricing.audit.h3}</h3><p>{COPY.pricing.audit.body}</p></article>
+      <article class="card"><h3>{COPY.pricing.diagnostic.h3}</h3><p>{COPY.pricing.diagnostic.body}</p></article>
+    </div>
+    <div class="actions"><Cta href={bookingUrl} label={COPY.book} /></div>
+    <EmailLine before={COPY.pricing.emailBefore} after={COPY.pricing.emailAfter} email={email} mailto={mailto} />
+  </div>
+</section>

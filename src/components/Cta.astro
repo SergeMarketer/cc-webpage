@@ -1,0 +1,16 @@
+---
+interface Props {
+  href?: string | undefined;
+  label: string;
+  variant?: 'button' | 'link';
+}
+const { href, label, variant = 'button' } = Astro.props;
+const cls = variant === 'button' ? 'btn' : 'text-link';
+---
+{
+  href ? (
+    <a class={cls} href={href}>{label}</a>
+  ) : (
+    <span class={`${cls} is-unavailable`} aria-disabled="true">{label}</span>
+  )
+}

@@ -1,0 +1,15 @@
+---
+import { COPY } from '../content/copy';
+interface Props { email?: string | undefined; mailto?: string | undefined; linkedinUrl?: string | undefined }
+const { email, mailto, linkedinUrl } = Astro.props;
+---
+<footer id="footer" tabindex="-1" class="site-footer">
+  <div class="container footer-grid">
+    <p class="footer-brand">{COPY.brand}</p>
+    <ul class="footer-links" role="list">
+      <li>{email && mailto ? <a class="inline-link" href={mailto}>{email}</a> : <span class="is-unavailable">(email not configured)</span>}</li>
+      <li>{linkedinUrl ? <a class="inline-link" href={linkedinUrl}>{COPY.footer.linkedin}</a> : <span class="is-unavailable">{COPY.footer.linkedin}</span>}</li>
+      <li><a class="inline-link" href="#top">{COPY.footer.top}</a></li>
+    </ul>
+  </div>
+</footer>

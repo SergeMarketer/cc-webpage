@@ -1,0 +1,42 @@
+{
+  "name": "serge-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:demo": "npm run prepare:fixtures && cross-env SITE_MODE=fixture FIXTURE_VIDEO=ready astro dev",
+    "build": "astro build",
+    "build:launch": "cross-env SITE_MODE=launch astro build",
+    "build:fixture": "npm run prepare:fixtures && cross-env SITE_MODE=fixture FIXTURE_VIDEO=none astro build --outDir dist-fixture",
+    "build:fixture:video": "npm run prepare:fixtures && cross-env SITE_MODE=fixture FIXTURE_VIDEO=ready astro build --outDir dist-fixture-video",
+    "preview": "astro preview",
+    "serve": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "lhci": "npm run build:launch-rehearsal && lhci autorun --config=lighthouserc.mobile.json && lhci autorun --config=lighthouserc.desktop.json",
+    "prepare:fixtures": "node scripts/prepare-fixtures.mjs",
+    "build:launch-rehearsal": "cross-env SITE_MODE=launch SITE_VALUES_FILE=tests/fixtures/launch-ready.json astro build --outDir dist-launch-rehearsal",
+    "pretest:e2e": "npm run build:fixture && npm run build:fixture:video && npm run build:launch-rehearsal"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,20 @@
+---
+import { COPY } from '../content/copy';
+import Cta from './Cta.astro';
+interface Props { bookingUrl?: string | undefined }
+const { bookingUrl } = Astro.props;
+---
+<!-- #top is a zero-height, non-sticky anchor: a link to an already-stuck header would not scroll. -->
+<div id="top" tabindex="-1"></div>
+<header id="site-header" class="site-header">
+  <a class="skip-link" href="#main">{COPY.skip}</a>
+  <div class="container header-grid">
+    <a class="brand" href="#top">{COPY.brand}</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {COPY.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-cta"><Cta href={bookingUrl} label={COPY.book} /></div>
+  </div>
+</header>

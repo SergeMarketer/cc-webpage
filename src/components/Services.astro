@@ -1,0 +1,15 @@
+---
+import { COPY } from '../content/copy';
+import Cta from './Cta.astro';
+---
+<section id="services" tabindex="-1" class="section" aria-labelledby="services-title">
+  <div class="container">
+    <h2 id="services-title">{COPY.services.h2}</h2>
+    <div class="grid services-grid">
+      {COPY.services.cards.map((c) => (
+        <article class="card"><h3>{c.h3}</h3><p>{c.body}</p></article>
+      ))}
+    </div>
+    <p class="after-cards"><Cta href="#pricing" label={COPY.services.link} variant="link" /></p>
+  </div>
+</section>

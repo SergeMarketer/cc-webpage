@@ -1,0 +1,29 @@
+---
+import { Picture } from 'astro:assets';
+import { COPY } from '../content/copy';
+import me2 from '../assets/me2.jpg';
+import Cta from './Cta.astro';
+interface Props { linkedinUrl?: string | undefined }
+const { linkedinUrl } = Astro.props;
+---
+<section id="about" tabindex="-1" class="section" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <Picture
+      src={me2}
+      alt={COPY.about.imageAlt}
+      width={80}
+      height={80}
+      densities={[1, 2]}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      loading="lazy"
+      decoding="async"
+      class="about-photo"
+    />
+    <h2 id="about-title">{COPY.about.h2}</h2>
+    <div class="about-body">
+      {COPY.about.paragraphs.map((p) => <p>{p}</p>)}
+      <p><Cta href={linkedinUrl} label={COPY.about.linkedin} variant="link" /></p>
+    </div>
+  </div>
+</section>

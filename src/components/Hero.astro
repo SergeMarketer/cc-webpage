@@ -1,0 +1,31 @@
+---
+import { COPY } from '../content/copy';
+import MotionFrame from './MotionFrame.astro';
+import finalFrame from '../assets/hero-final-frame.png';
+import videoUrl from '../assets/where-the-work-gets-stuck.mp4?url';
+import Cta from './Cta.astro';
+import EmailLine from './EmailLine.astro';
+interface Props { bookingUrl?: string | undefined; email?: string | undefined; mailto?: string | undefined }
+const { bookingUrl, email, mailto } = Astro.props;
+---
+<section id="hero" tabindex="-1" class="hero section" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">{COPY.hero.h1}</h1>
+      <p class="lead">{COPY.hero.intro}</p>
+      <p>{COPY.hero.start}</p>
+      <div class="actions"><Cta href={bookingUrl} label={COPY.book} /></div>
+      <EmailLine before={COPY.hero.emailBefore} after={COPY.hero.emailAfter} email={email} mailto={mailto} />
+    </div>
+    <div class="hero-media">
+      <MotionFrame
+        still={finalFrame}
+        video={videoUrl}
+        alt={COPY.hero.imageAlt}
+        autoplay={true}
+        eager={true}
+        sizes="(min-width: 1024px) 520px, (min-width: 768px) 45vw, calc(100vw - 32px)"
+      />
+    </div>
+  </div>
+</section>
