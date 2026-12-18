@@ -2,10 +2,15 @@ import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { findForbiddenProofTerms, verifyProofClaims } from '../../src/lib/proof';
 
-const src = fs.readFileSync('positioning/proof-points.md', 'utf8');
+// The source is private and gitignored (see CLAUDE.md), so it is absent in CI and on fresh clones. The checks that
+// need it are skipped there and run for real wherever the file exists.
+const SOURCE_PATH = 'positioning/proof-points.md';
+const hasSource = fs.existsSync(SOURCE_PATH);
+const src = hasSource ? fs.readFileSync(SOURCE_PATH, 'utf8') : '';
+const itWithSource = it.skipIf(!hasSource);
 
 describe('proof claims against the private source', () => {
-  it('every figure appears in its own source section', () => {
+  itWithSource('every figure appears in its own source section', () => {
     const r = verifyProofClaims(
       [
         {
@@ -21,12 +26,12 @@ describe('proof claims against the private source', () => {
     expect(r.failures).toEqual([]);
     expect(r.ok).toBe(true);
   });
-  it('fails when a figure is not in that section (no cross-section borrowing)', () => {
+  itWithSource('fails when a figure is not in that section (no cross-section borrowing)', () => {
     const r = verifyProofClaims([{ id: 'x', section: 'AI video tagging at scale', figures: ['10+ hours/week'] }], src);
     expect(r.ok).toBe(false);
     expect(r.failures[0]).toContain('x');
   });
-  it('fails for an unknown section', () => {
+  itWithSource('fails for an unknown section', () => {
     expect(verifyProofClaims([{ id: 'x', section: 'Nope', figures: ['a'] }], src).ok).toBe(false);
   });
   it('flags figures the source forbids for the language school', () => {
@@ -40,7 +45,7 @@ import { COPY } from '../../src/content/copy';
 import { COPY_FIGURES, PROOF_CLAIMS } from '../../src/content/proof';
 
 describe('published proof content', () => {
-  it('app proof claims verify against the private source', () => {
+  itWithSource('app proof claims verify against the private source', () => {
     expect(verifyProofClaims(PROOF_CLAIMS, src)).toEqual({ ok: true, failures: [] });
   });
   it('each card carries its figures verbatim and nothing the source forbids', () => {
