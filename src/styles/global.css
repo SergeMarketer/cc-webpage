@@ -260,7 +260,26 @@ video:focus-visible,
 
 /* Hero */
 .hero {
+  position: relative;
+  isolation: isolate; /* keeps the shader behind the copy without touching the page stacking order */
   padding-block: var(--s6) var(--s8);
+}
+/* Shader background. The recipe is bright greys, so it is dimmed hard to keep text well above 4.5:1
+   (brightest pixel stays near #444 under the copy) and faded out at the bottom into the next section. */
+.hero-shader {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.hero-shader.is-ready {
+  opacity: 0.28;
 }
 .hero-grid {
   display: grid;

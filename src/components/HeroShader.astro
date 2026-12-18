@@ -1,0 +1,20 @@
+---
+// Decorative WebGL background for the hero. The page is complete without it (flat black), so the canvas is hidden
+// from assistive tech and from pointer input, and nothing renders if WebGL is unavailable.
+---
+<canvas class="hero-shader" data-hero-shader aria-hidden="true"></canvas>
+
+<script>
+  import { startShaderBackground } from '../lib/shader-background';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-shader]');
+  if (canvas) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Reduced motion: one still frame, no loop.
+    const handle = startShaderBackground(canvas, !reduce.matches);
+    if (handle) {
+      canvas.classList.add('is-ready');
+      reduce.addEventListener('change', () => handle.setAnimated(!reduce.matches));
+    }
+  }
+</script>
