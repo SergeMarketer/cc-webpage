@@ -13,4 +13,12 @@ export default defineConfig({
   integrations: runtime.links.siteUrl ? [sitemap()] : [],
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'auto' },
+  vite: {
+    build: {
+      // The page ships no external scripts (tests/e2e/sections.spec.ts forbids script[src]). Astro only inlines
+      // script chunks under the asset limit, and the shader script is bigger than the 4 KB default, so always inline
+      // those. Returning undefined keeps the default behaviour for images, fonts and everything else.
+      assetsInlineLimit: (file) => (file.includes('astro_type_script') ? true : undefined),
+    },
+  },
 });
