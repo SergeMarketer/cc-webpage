@@ -1,4 +1,4 @@
-import { PLACEHOLDER, type ConfigInput } from '../lib/config';
+import type { ConfigInput } from '../lib/config';
 
 /**
  * The single authority for public contact destinations, the site origin and the video path.
