@@ -6,9 +6,9 @@ import { PLACEHOLDER, type ConfigInput } from '../lib/config';
  * Local demos and tests use fixture values from tests/fixtures (never from this file).
  */
 export const SITE_SETTINGS: ConfigInput = {
-  CONTACT_EMAIL: PLACEHOLDER,
-  BOOKING_URL: PLACEHOLDER,
-  LINKEDIN_URL: PLACEHOLDER,
-  SITE_URL: PLACEHOLDER,
+  CONTACT_EMAIL: 'hello@botketer.com',
+  BOOKING_URL: 'https://cal.com/serge-ai-automation/discovery-call-project',
+  LINKEDIN_URL: 'https://www.linkedin.com/in/sergepetryk',
+  SITE_URL: 'https://cc-webpage.vercel.app',
   VIDEO_PATH: '/media/serge.mp4',
 };
