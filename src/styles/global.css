@@ -330,19 +330,42 @@ video:focus-visible,
 .motion-toggle {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
-  margin-top: var(--s1);
-  padding: 0 var(--s1);
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: 600 15px/22px var(--font);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  margin-top: var(--s2);
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--blue-deep);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-2);
+  font: 600 14px/20px var(--font);
   cursor: pointer;
 }
 .motion-toggle:hover {
+  border-color: var(--accent);
   color: var(--text);
+}
+/* Decorative icon; drawn in CSS so it never touches the button's accessible name. */
+.motion-toggle::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+}
+.motion-toggle[data-action='play']::before {
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+.motion-toggle[data-action='pause']::before {
+  background: linear-gradient(to right, currentColor 0 36%, transparent 36% 64%, currentColor 64% 100%);
+}
+.motion-toggle[data-action='replay']::before {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  background: none;
 }
 
 /* Cards and grids */
@@ -368,9 +391,6 @@ video:focus-visible,
 }
 .card-media {
   margin-top: var(--s3);
-}
-.card-media .motion-toggle {
-  margin-top: var(--s1);
 }
 .card-lead {
   border-color: var(--blue-mid);

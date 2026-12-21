@@ -59,7 +59,10 @@ const { still, video, alt, autoplay, sizes, eager = false } = Astro.props;
     const render = () => {
       const action = motionAction(state);
       toggle.hidden = action === null;
-      if (action) toggle.textContent = labels[action];
+      if (action) {
+        toggle.textContent = labels[action];
+        toggle.dataset.action = action; // drives the decorative icon in CSS
+      }
       // The video covers the still only once it has a frame to show; it stays up on its last frame.
       video.hidden = state === 'static' || state === 'loading' || state === 'blocked';
     };
