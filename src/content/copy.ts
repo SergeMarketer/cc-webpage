@@ -6,7 +6,7 @@ export const COPY = {
       'I help small and midsize companies automate the work that slows them down. Start with one task. Book an initial consultation or ask about the $500 audit.',
     ogImageAlt: 'Serge, workflow automation and custom AI agents',
   },
-  brand: 'Serge',
+  brand: 'Serge AI',
   skip: 'Skip to content',
   nav: [
     { label: 'Services', href: '#services' },

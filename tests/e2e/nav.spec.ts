@@ -6,7 +6,7 @@ test.describe('S01 header and navigation', () => {
   test('header has brand, skip link, four section links and the booking CTA', async ({ page }) => {
     await page.goto('/');
     const header = page.locator('header');
-    await expect(header.getByRole('link', { name: 'Serge', exact: true })).toHaveAttribute('href', '#top');
+    await expect(header.getByRole('link', { name: 'Serge AI', exact: true })).toHaveAttribute('href', '#top');
     await expect(header.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
     const nav = header.getByRole('navigation', { name: 'Primary' });
     await expect(nav.getByRole('link')).toHaveText(['Services', 'Pricing', 'My work', 'About me']);
@@ -24,8 +24,8 @@ test.describe('S01 header and navigation', () => {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const top = await page.locator('header').evaluate((h) => h.getBoundingClientRect().top);
     expect(top).toBe(0);
-    await expect(page.locator('header').getByRole('link', { name: 'Serge', exact: true })).toBeInViewport();
-    await page.locator('header').getByRole('link', { name: 'Serge', exact: true }).click();
+    await expect(page.locator('header').getByRole('link', { name: 'Serge AI', exact: true })).toBeInViewport();
+    await page.locator('header').getByRole('link', { name: 'Serge AI', exact: true }).click();
     await expect(page).toHaveURL(/#top$/);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
@@ -67,7 +67,7 @@ test.describe('S01 header and navigation', () => {
   test('every header fragment link works by keyboard and lands on its target', async ({ page }) => {
     await page.goto('/');
     const targets: Array<[string, string]> = [
-      ['Serge', 'top'],
+      ['Serge AI', 'top'],
       ['Services', 'services'],
       ['Pricing', 'pricing'],
       ['My work', 'work'],
@@ -90,7 +90,7 @@ test.describe('S08 footer', () => {
   test('footer exposes email and LinkedIn; Back to top returns to #top', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('footer');
-    await expect(footer.getByText('Serge', { exact: true })).toBeVisible();
+    await expect(footer.getByText('Serge AI', { exact: true })).toBeVisible();
     await expect(footer.getByRole('link', { name: FIXTURE.email })).toHaveAttribute('href', FIXTURE.mailto);
     await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', FIXTURE.linkedin);
     const top = footer.getByRole('link', { name: 'Back to top' });
